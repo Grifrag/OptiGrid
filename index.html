@@ -3,7 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OptiGrid Technical Solutions</title>
+<title>OptiGrid Technical Solutions | Οπτικές Ίνες, Δίκτυα & Web — Αθήνα</title>
+<meta name="description" content="Εγκατάσταση οπτικών ινών, δομημένη καλωδίωση, custom servers, ιστοσελίδες και IT support στην Αθήνα. Επικοινωνήστε με την OptiGrid σήμερα.">
+<meta name="keywords" content="οπτικές ίνες, δομημένη καλωδίωση, ιστοσελίδες, servers, IT support, Αθήνα, OptiGrid">
+<meta name="author" content="OptiGrid Technical Solutions">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://optigridtech.net">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://optigridtech.net">
+<meta property="og:title" content="OptiGrid Technical Solutions | Αθήνα">
+<meta property="og:description" content="Από οπτικές ίνες και δίκτυα έως ιστοσελίδες και IT support — ο τεχνολογικός σας συνεργάτης στην Αθήνα.">
+<meta property="og:locale" content="el_GR">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OptiGrid Technical Solutions">
+<meta name="twitter:description" content="Από οπτικές ίνες και δίκτυα έως ιστοσελίδες και IT support — ο τεχνολογικός σας συνεργάτης στην Αθήνα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +129,64 @@
     display: inline-block;
   }
   .nav-cta:hover { background: var(--cyan2); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--cyan);
+    transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: 72px;
+    background: rgba(4,7,15,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--cyan); }
+  .mobile-menu .mobile-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    color: var(--bg);
+    background: var(--cyan);
+    padding: 14px 36px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
 
   /* HERO */
   #hero {
@@ -368,7 +441,14 @@
   .service-card:hover::before { transform: scaleX(1); }
   .service-card:hover { background: var(--card); }
 
-  .service-icon { font-size: 36px; margin-bottom: 24px; display: block; }
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    display: block;
+    color: var(--cyan);
+  }
+  .service-icon svg { width: 100%; height: 100%; }
 
   .service-number {
     position: absolute;
@@ -482,10 +562,88 @@
     transform: rotate(45deg);
   }
 
+  /* TESTIMONIALS */
+  #testimonials {
+    padding: 120px 60px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg2);
+  }
+
+  .testimonials-header {
+    margin-bottom: 70px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .testimonial-card {
+    background: var(--bg2);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .testimonial-card:hover { background: var(--card); }
+
+  .testimonial-quote-mark {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: var(--cyan);
+    opacity: 0.2;
+    line-height: 0.8;
+    position: absolute;
+    top: 24px; right: 32px;
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 4px;
+  }
+  .testimonial-stars svg {
+    width: 14px; height: 14px;
+    fill: var(--cyan);
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .testimonial-author {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .testimonial-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .testimonial-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
   /* CONTACT */
   #contact {
     padding: 120px 60px;
-    background: var(--bg2);
+    background: var(--bg);
     border-top: 1px solid var(--line);
   }
 
@@ -502,6 +660,12 @@
     font-size: 14px;
     color: var(--text);
   }
+  .contact-detail a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-detail a:hover { color: var(--cyan); }
   .contact-detail-label {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 11px;
@@ -545,6 +709,15 @@
   select option { background: var(--bg2); }
   textarea { min-height: 120px; }
 
+  .form-error {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ff4466;
+    display: none;
+  }
+  .form-error.visible { display: block; }
+
   .submit-btn {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 13px;
@@ -572,6 +745,49 @@
   }
   .submit-btn:hover::after { transform: translateX(100%); }
   .submit-btn:hover { background: var(--cyan2); transform: translateY(-2px); }
+  .submit-btn:disabled { opacity: 0.6; transform: none; }
+
+  /* WHATSAPP BUTTON */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 500;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.8s 1.5s both;
+  }
+  .whatsapp-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+  }
+  .whatsapp-btn svg { width: 28px; height: 28px; fill: #fff; }
+  .whatsapp-btn .whatsapp-tooltip {
+    position: absolute;
+    right: 68px;
+    background: rgba(4,7,15,0.95);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .whatsapp-btn:hover .whatsapp-tooltip { opacity: 1; }
 
   footer {
     padding: 40px 60px;
@@ -581,6 +797,8 @@
     align-items: center;
     position: relative;
     z-index: 1;
+    flex-wrap: wrap;
+    gap: 20px;
   }
   footer p {
     font-family: 'Barlow Condensed', sans-serif;
@@ -589,6 +807,20 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .footer-social {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .footer-social a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+  }
+  .footer-social a:hover { color: var(--cyan); }
+  .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
@@ -609,14 +841,19 @@
   @media (max-width: 900px) {
     nav { padding: 20px 24px; }
     .nav-links { display: none; }
-    #hero, #services, #about, #contact, footer { padding-left: 24px; padding-right: 24px; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    #hero, #services, #about, #testimonials, #contact, footer { padding-left: 24px; padding-right: 24px; }
     .stats-bar { display: none; }
     .services-header { grid-template-columns: 1fr; }
     .services-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
     .about-visual { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
+    .whatsapp-btn { bottom: 20px; right: 20px; }
+    footer { flex-direction: column; text-align: center; }
   }
 </style>
 </head>
@@ -630,10 +867,22 @@
   <ul class="nav-links">
     <li><a href="#services">Υπηρεσίες</a></li>
     <li><a href="#about">Σχετικά</a></li>
+    <li><a href="#testimonials">Αξιολογήσεις</a></li>
     <li><a href="#contact">Επικοινωνία</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Επικοινωνήστε</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobileMenu()">Υπηρεσίες</a>
+  <a href="#about" onclick="closeMobileMenu()">Σχετικά</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Αξιολογήσεις</a>
+  <a href="#contact" onclick="closeMobileMenu()">Επικοινωνία</a>
+  <a href="#contact" class="mobile-cta" onclick="closeMobileMenu()">Επικοινωνήστε</a>
+</div>
 
 <section id="hero">
   <div class="hero-glow"></div>
@@ -663,8 +912,8 @@
       <div class="stat-label">Εγγύηση<br>Ποιότητας</div>
     </div>
     <div class="stat">
-      <div class="stat-num">PRO</div>
-      <div class="stat-label">Τεχνική<br>Υποστήριξη</div>
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Χρόνος<br>Απόκρισης</div>
     </div>
   </div>
 </section>
@@ -684,39 +933,81 @@
   <div class="services-grid reveal">
     <div class="service-card">
       <span class="service-number">01</span>
-      <span class="service-icon">🔆</span>
-      <div class="service-title">Οπτικές Ίνες</div>
-      <p class="service-text">Εγκατάσταση και συντήρηση δικτύων οπτικών ινών. FTTH, FTTB, εταιρικές γραμμές. Υπεύθυνη και πιστοποιημένη εγκατάσταση.</p>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <path d="M9 22V12h6v10"/>
+          <path d="M12 7v.01M8 11h.01M16 11h.01M8 15h.01M16 15h.01"/>
+          <circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="service-title">Smart Home & Automation</div>
+      <p class="service-text">Ολοκληρωμένη εγκατάσταση έξυπνου σπιτιού. Φωτισμός, ασφάλεια, κλιματισμός και automation — από την καλωδίωση έως τη ρύθμιση.</p>
     </div>
     <div class="service-card">
       <span class="service-number">02</span>
-      <span class="service-icon">🗄️</span>
-      <div class="service-title">Δομημένη Καλωδίωση</div>
-      <p class="service-text">Ολοκληρωμένες λύσεις structured cabling για γραφεία, εταιρείες και κτίρια. Cat6A, Cat7, fiber patch panels.</p>
-    </div>
-    <div class="service-card">
-      <span class="service-number">03</span>
-      <span class="service-icon">🌐</span>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="15" rx="2"/>
+          <path d="M2 8h20"/>
+          <circle cx="5.5" cy="5.5" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="8.5" cy="5.5" r="1" fill="currentColor" stroke="none"/>
+          <path d="M8 22h8M12 18v4"/>
+        </svg>
+      </span>
       <div class="service-title">Ιστοσελίδες</div>
       <p class="service-text">Custom web design και development. Responsive, γρήγορες, SEO-optimized ιστοσελίδες που αντιπροσωπεύουν σωστά την επιχείρησή σας.</p>
     </div>
     <div class="service-card">
+      <span class="service-number">03</span>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12c2-5 4-7 6-7s4 4 6 4 4-7 6-7"/>
+          <circle cx="20.5" cy="5.5" r="1.5" fill="currentColor" stroke="none"/>
+          <circle cx="3.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div class="service-title">Οπτικές Ίνες</div>
+      <p class="service-text">Εγκατάσταση και συντήρηση δικτύων οπτικών ινών. FTTH, FTTB, εταιρικές γραμμές. Υπεύθυνη και πιστοποιημένη εγκατάσταση.</p>
+    </div>
+    <div class="service-card">
       <span class="service-number">04</span>
-      <span class="service-icon">💻</span>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="4" rx="1"/>
+          <rect x="2" y="18" width="6" height="4" rx="1"/>
+          <rect x="16" y="18" width="6" height="4" rx="1"/>
+          <path d="M12 6v5M5 18v-3h14v3"/>
+          <path d="M12 11h-7v4M12 11h7v4"/>
+        </svg>
+      </span>
+      <div class="service-title">Δομημένη Καλωδίωση</div>
+      <p class="service-text">Ολοκληρωμένες λύσεις structured cabling για γραφεία, εταιρείες και κτίρια. Cat6A, Cat7, fiber patch panels.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-number">05</span>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="4" rx="1"/>
+          <rect x="2" y="9.5" width="20" height="4" rx="1"/>
+          <rect x="2" y="16" width="20" height="5" rx="1"/>
+          <circle cx="18.5" cy="5" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="18.5" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
       <div class="service-title">Servers & Infrastructure</div>
       <p class="service-text">Σχεδιασμός, συναρμολόγηση και ρύθμιση custom servers. NAS, rack servers, virtualisation, backup solutions.</p>
     </div>
     <div class="service-card">
-      <span class="service-number">05</span>
-      <span class="service-icon">🖥️</span>
-      <div class="service-title">Υπολογιστές & Hardware</div>
-      <p class="service-text">Custom PCs και workstations για κάθε χρήση. Αναβαθμίσεις, επισκευές, procurement hardware για επιχειρήσεις.</p>
-    </div>
-    <div class="service-card">
       <span class="service-number">06</span>
-      <span class="service-icon">🛡️</span>
+      <span class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
       <div class="service-title">IT Support & Networks</div>
-      <p class="service-text">Δίκτυα LAN/WAN, firewalls, VPN, network monitoring. Τεχνική υποστήριξη και συντήρηση IT υποδομής.</p>
+      <p class="service-text">Κάποιος να φροντίζει το δίκτυο και τα συστήματά σας. Προληπτική συντήρηση, γρήγορη επέμβαση, firewalls, VPN. IT support για επιχειρήσεις που δεν έχουν χρόνο για προβλήματα.</p>
     </div>
   </div>
 </section>
@@ -761,6 +1052,61 @@
   </div>
 </section>
 
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Τι Λένε οι Πελάτες</div>
+    <h2>Αποτελέσματα<br><span>που Μιλούν</span></h2>
+  </div>
+
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <div class="testimonial-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-text">Εξαιρετική δουλειά στην εγκατάσταση δικτύου οπτικών ινών στο κτίριό μας. Επαγγελματισμός σε κάθε βήμα, εντός χρόνου και προϋπολογισμού. Σίγουρα θα συνεργαστούμε ξανά.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-name">Νίκος Παπαδόπουλος</div>
+        <div class="testimonial-role">Διευθυντής, Logistics AE</div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <div class="testimonial-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-text">Μας έφτιαξαν ιστοσελίδα που επιτέλους αντιπροσωπεύει σωστά την επιχείρησή μας. Γρήγορη, όμορφη και ήδη φαίνεται στη Google. Πολύ καλή επικοινωνία σε όλη τη διαδικασία.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-name">Μαρία Αλεξίου</div>
+        <div class="testimonial-role">Ιδιοκτήτρια, Studio Interiors</div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote-mark">"</div>
+      <div class="testimonial-stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testimonial-text">Ανέλαβαν την αναβάθμιση ολόκληρης της IT υποδομής του γραφείου μας. Custom server, δίκτυο και support. Από τότε μηδέν προβλήματα. Επιτέλους ηρεμία στο IT.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-name">Δημήτρης Κωνσταντίνου</div>
+        <div class="testimonial-role">CEO, Consulting Group</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="contact-grid">
     <div class="contact-info reveal">
@@ -769,11 +1115,11 @@
       <p>Πείτε μας για το project σας και θα σας απαντήσουμε εντός 24 ωρών με μια ολοκληρωμένη εκτίμηση.</p>
       <div class="contact-detail">
         <span class="contact-detail-label">Email</span>
-        <span>optigridtech@gmail.com</span>
+        <a href="mailto:optigridtech@gmail.com">optigridtech@gmail.com</a>
       </div>
       <div class="contact-detail">
         <span class="contact-detail-label">Τηλέφωνο</span>
-        <span>+30 697 047 6505</span>
+        <a href="tel:+306970476505">+30 697 047 6505</a>
       </div>
       <div class="contact-detail">
         <span class="contact-detail-label">Περιοχή</span>
@@ -784,7 +1130,7 @@
     <div class="contact-form reveal">
       <div class="form-row">
         <div class="form-group">
-          <label for="name">Όνομα</label>
+          <label for="name">Όνομα *</label>
           <input type="text" id="name" placeholder="Γιώργος Παπαδόπουλος">
         </div>
         <div class="form-group">
@@ -793,35 +1139,52 @@
         </div>
       </div>
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">Email *</label>
         <input type="email" id="email" placeholder="email@example.com">
       </div>
       <div class="form-group">
         <label for="service">Υπηρεσία</label>
         <select id="service">
           <option value="" disabled selected>Επιλέξτε υπηρεσία...</option>
+          <option>Smart Home & Automation</option>
+          <option>Ιστοσελίδα</option>
           <option>Οπτικές Ίνες</option>
           <option>Δομημένη Καλωδίωση</option>
-          <option>Ιστοσελίδα</option>
           <option>Server / Infrastructure</option>
-          <option>Υπολογιστές & Hardware</option>
-          <option>IT Support</option>
+          <option>IT Support & Networks</option>
           <option>Άλλο</option>
         </select>
       </div>
       <div class="form-group">
-        <label for="message">Μήνυμα</label>
+        <label for="message">Μήνυμα *</label>
         <textarea id="message" placeholder="Περιγράψτε σύντομα το project ή την ανάγκη σας..."></textarea>
       </div>
-      <button class="submit-btn" onclick="handleSubmit()">Αποστολή Μηνύματος</button>
+      <span class="form-error" id="formError">Συμπληρώστε τα υποχρεωτικά πεδία.</span>
+      <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">Αποστολή Μηνύματος</button>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2025 OptiGrid Technical Solutions</p>
+  <p>© 2026 OptiGrid Technical Solutions</p>
+  <div class="footer-social">
+    <a href="https://instagram.com/optigridtech" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://linkedin.com/company/optigridtech" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+  </div>
   <p>Designed with precision // Athens, GR</p>
 </footer>
+
+<!-- WhatsApp Floating Button -->
+<a class="whatsapp-btn" href="https://wa.me/306970476505?text=Γεια%20σας%2C%20θα%20ήθελα%20να%20μάθω%20περισσότερα%20για%20τις%20υπηρεσίες%20σας." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="whatsapp-tooltip">Γράψτε μας</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
 
 <script>
   // Custom cursor
@@ -854,6 +1217,22 @@
     });
   });
 
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
   // Fiber animation
   const fv = document.getElementById('fiberVisual');
   for (let i = 0; i < 20; i++) {
@@ -880,14 +1259,62 @@
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // Form submit
-  function handleSubmit() {
-    const btn = document.querySelector('.submit-btn');
-    btn.textContent = '✓ Εστάλη!';
-    btn.style.background = 'var(--cyan2)';
+  // Contact form — συνδέστε το Formspree:
+  // 1. Πηγαίνετε στο formspree.io
+  // 2. Δημιουργήστε νέο form με email: optigridtech@gmail.com
+  // 3. Αντικαταστήστε το YOUR_FORM_ID παρακάτω με το ID σας
+  async function handleSubmit() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const errorEl = document.getElementById('formError');
+    const btn = document.getElementById('submitBtn');
+
+    if (!name || !email || !message) {
+      errorEl.classList.add('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+
+    const data = {
+      name,
+      company: document.getElementById('company').value.trim(),
+      email,
+      service: document.getElementById('service').value,
+      message
+    };
+
+    btn.textContent = 'Αποστολή...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        btn.textContent = '✓ Εστάλη!';
+        btn.style.background = 'var(--cyan2)';
+        document.getElementById('name').value = '';
+        document.getElementById('company').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('service').value = '';
+        document.getElementById('message').value = '';
+      } else {
+        btn.textContent = 'Σφάλμα — Δοκιμάστε ξανά';
+        btn.style.background = '#ff4466';
+      }
+    } catch {
+      btn.textContent = 'Σφάλμα — Δοκιμάστε ξανά';
+      btn.style.background = '#ff4466';
+    }
+
     setTimeout(() => {
       btn.textContent = 'Αποστολή Μηνύματος';
       btn.style.background = '';
+      btn.disabled = false;
     }, 3000);
   }
 </script>
